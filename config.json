@@ -1,0 +1,12 @@
+{
+  "_note": "Put your Gemini API key in config.local.json as {\"api_key\": \"...\"} or set the GEMINI_API_KEY environment variable. Get a free key at aistudio.google.com.",
+  "provider": "gemini",
+  "api_key": "",
+  "model": "gemini-3.1-flash-lite",
+  "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+  "reasoning_effort": "minimal",
+  "temperature": 0.7,
+  "offline_fallback": true,
+  "requests_per_minute": 15,
+  "max_gemini_requests": 10
+}

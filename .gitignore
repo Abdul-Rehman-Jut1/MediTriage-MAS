@@ -1,0 +1,7 @@
+# private API key - never commit
+config.local.json
+
+# runtime state
+data/
+__pycache__/
+*.pyc

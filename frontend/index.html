@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediTriage-MAS | Multi-Agent Emergency Triage</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">🏥</div>
+      <div><div class="brand-name">MediTriage<span>MAS</span></div><div class="brand-sub">Multi-Agent ED Triage</div></div>
+    </div>
+    <nav id="nav">
+      <a data-view="overview" class="active"><i>🏠</i><span>Overview</span></a>
+      <a data-view="live"><i>▶️</i><span>Live Simulation</span><b class="dot" id="nav-live-dot"></b></a>
+      <a data-view="lab"><i>🧪</i><span>Reasoning Lab</span></a>
+      <a data-view="memory"><i>💾</i><span>Memory</span></a>
+      <a data-view="eval"><i>📊</i><span>Evaluation</span></a>
+      <a data-view="arch"><i>🗺️</i><span>Architecture</span></a>
+      <a data-view="settings"><i>🔌</i><span>AI Connection</span></a>
+    </nav>
+    <div class="side-foot">
+      <div class="brain-pill" id="brain-pill" title="Which LLM is the agents' brain">🧠 <span>…</span></div>
+      <div class="conn" id="conn"><b></b><span>connecting…</span></div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ================= OVERVIEW ================= -->
+    <section class="view active" id="view-overview">
+      <div class="hero">
+        <div class="hero-text">
+          <div class="eyebrow">Agent-Based Modeling · Assignment 3</div>
+          <h1>An Emergency Department run by <em>five cooperating AI agents</em></h1>
+          <p>Patients arrive, their condition changes and beds run out. The agents watch the department, talk to each
+            other, reason with an LLM, remember past cases, criticise their own decisions and adapt their strategy, so
+            the sickest patient is always seen first.</p>
+          <div class="hero-cta">
+            <button class="btn primary big" onclick="UI.go('live'); Live.start()">▶ Start the live demo</button>
+            <button class="btn ghost big" onclick="UI.go('lab')">🧪 Try a reasoning technique</button>
+            <a class="btn ghost big" href="/docs/Technical_Report.html" target="_blank">📄 Technical report</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="pulse-line"><svg viewBox="0 0 300 80"><path d="M0 40 H70 L85 10 L100 70 L115 25 L125 40 H300"/></svg></div>
+          <div class="hero-badges">
+            <span class="esi e1">ESI 1</span><span class="esi e2">ESI 2</span><span class="esi e3">ESI 3</span><span class="esi e4">ESI 4</span><span class="esi e5">ESI 5</span>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="sec-title">Meet the agents</h2>
+      <div class="agent-cards" id="agent-cards"></div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>🎯 The real-world problem</h3>
+          <p>Emergency departments must decide <b>who is seen first</b> (triage) and <b>where every patient goes</b>
+            (bed management). Mistakes are dangerous: an elderly diabetic woman who only says "I feel tired and
+            nauseous" may be having a <b>silent heart attack</b>. We use the Emergency Severity Index (ESI):
+            <span class="esi e1 sm">1</span> resuscitation … <span class="esi e5 sm">5</span> non-urgent.</p>
+          <div class="esi-legend" id="esi-legend"></div>
+        </div>
+        <div class="card guide">
+          <h3>🎓 How to present it (5-minute script)</h3>
+          <ol>
+            <li><b>Architecture</b>: show the diagram and explain the 5 agents and 4 communication mechanisms.</li>
+            <li><b>Live Simulation</b>: press <i>Start</i>. Watch messages fly between agents and patients move into beds.
+              The checklist on the left lights up as each requirement is demonstrated.</li>
+            <li>Point out <b>Fatima (P-102)</b>: the first decision is wrong, the Safety Auditor criticises it and
+              the Triage Agent revises it (<b>reflection</b>). The lesson is stored in <b>episodic memory</b> and reused for
+              <b>Abdul (P-106)</b>.</li>
+            <li><b>Usman (P-103)</b> gets worse in the waiting room: <b>short-term memory</b> spots the trend, he is
+              re-triaged, and the Resource Agent <b>adapts</b> (STANDARD → SURGE).</li>
+            <li><b>Reasoning Lab</b> + <b>Evaluation</b>: compare IO, CoT, Few-Shot, Self-Consistency, ToT, ReAct and
+              ReAct + Reflection on 10 test cases.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="card">
+        <h3>✅ Assignment components implemented</h3>
+        <div class="req-grid" id="req-grid-overview"></div>
+      </div>
+    </section>
+
+    <!-- ================= LIVE ================= -->
+    <section class="view" id="view-live">
+      <div class="toolbar card">
+        <div class="tb-group">
+          <label>Triage technique</label>
+          <select id="live-tech"></select>
+        </div>
+        <div class="tb-group">
+          <label>Speed <b id="live-speed-val">1×</b></label>
+          <input type="range" id="live-speed" min="0.25" max="4" step="0.25" value="1">
+        </div>
+        <label class="switch" title="Start the shift with an empty episodic memory (uncheck to show learning from a previous shift)">
+          <input type="checkbox" id="live-fresh" checked><span></span> Empty episodic memory
+        </label>
+        <div class="tb-buttons">
+          <button class="btn primary" id="btn-start" onclick="Live.start()">▶ Start shift</button>
+          <button class="btn" id="btn-pause" onclick="Live.pauseResume()" disabled>⏸ Pause</button>
+          <button class="btn" id="btn-step" onclick="Live.step()" disabled title="Run exactly one loop iteration">⏭ Step</button>
+          <button class="btn danger" id="btn-stop" onclick="Live.stop()" disabled>⏹ Stop</button>
+        </div>
+        <div class="tb-stats">
+          <div class="stat"><span>Tick</span><b id="st-tick">0</b></div>
+          <div class="stat"><span>Strategy</span><b id="st-strategy" class="strategy">STANDARD</b></div>
+          <div class="stat"><span>Occupancy</span><b id="st-occ">-</b></div>
+          <div class="stat"><span>Messages</span><b id="st-msgs">0</b></div>
+          <div class="stat"><span>LLM calls</span><b id="st-calls">0</b></div>
+        </div>
+      </div>
+
+      <div class="narrator" id="narrator"><span class="n-icon">💡</span><span class="n-text">Press <b>Start shift</b>. The agents will narrate what they are doing here.</span></div>
+
+      <div class="live-grid">
+        <div class="card net-card">
+          <div class="card-head"><h3>🤝 Agent communication</h3>
+            <div class="legend">
+              <span><i style="background:var(--m-direct)"></i>Direct</span>
+              <span><i style="background:var(--m-broadcast)"></i>Broadcast</span>
+              <span><i style="background:var(--m-request)"></i>Request–Response</span>
+              <span><i style="background:var(--m-shared)"></i>Shared state</span>
+            </div>
+          </div>
+          <svg id="net" viewBox="0 0 520 430"></svg>
+          <div class="msg-ticker" id="msg-ticker"></div>
+        </div>
+
+        <div class="card floor-card">
+          <div class="card-head"><h3>🏥 Emergency Department floor</h3><span class="muted" id="floor-sub">waiting for the shift to start</span></div>
+          <div class="floor" id="floor"></div>
+        </div>
+
+        <div class="card checklist-card">
+          <div class="card-head"><h3>🎓 Requirement checklist</h3><span class="muted" id="req-count">0 / 0</span></div>
+          <div class="req-list" id="req-list"></div>
+        </div>
+
+        <div class="card reasoning-card">
+          <div class="card-head"><h3>🧠 Live reasoning</h3><span class="muted" id="live-reason-sub">the Triage Agent's latest thought process</span></div>
+          <div id="live-reasoning" class="trace compact"><div class="empty">No reasoning yet.</div></div>
+        </div>
+
+        <div class="card log-card">
+          <div class="card-head"><h3>📜 Execution log</h3>
+            <div class="filters" id="log-filters"></div>
+            <a class="btn tiny" href="/api/logs/latest" target="_blank">⬇ log file</a>
+          </div>
+          <div class="log" id="log"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LAB ================= -->
+    <section class="view" id="view-lab">
+      <div class="page-head">
+        <h2>🧪 Reasoning Lab</h2>
+        <p>Pick a patient and a reasoning technique to see <b>exactly how the Triage Agent thinks</b>, step by step.</p>
+      </div>
+      <div class="lab-grid">
+        <div class="card lab-cases">
+          <div class="card-head"><h3>Patients (test cases)</h3></div>
+          <div id="lab-cases"></div>
+          <details class="custom">
+            <summary>➕ Custom patient</summary>
+            <form id="custom-form" onsubmit="return false">
+              <div class="frow"><input name="name" placeholder="Name" value="Custom patient"><input name="age" type="number" value="70" style="width:70px"><select name="sex"><option>F</option><option>M</option></select></div>
+              <input name="complaint" placeholder="Chief complaint" value="Dizzy and sweaty since morning">
+              <input name="symptoms" placeholder="Symptoms (comma separated)" value="dizziness, sweating, nausea">
+              <input name="history" placeholder="History (comma separated)" value="diabetes">
+              <div class="frow vit">
+                <label>HR<input name="hr" type="number" value="94"></label><label>SBP<input name="sbp" type="number" value="138"></label>
+                <label>RR<input name="rr" type="number" value="18"></label><label>SpO₂<input name="spo2" type="number" value="96"></label>
+                <label>Temp<input name="temp" type="number" step="0.1" value="36.9"></label><label>GCS<input name="gcs" type="number" value="15"></label>
+                <label>Pain<input name="pain" type="number" value="2"></label>
+              </div>
+              <input name="workup" placeholder="Workup (labs, x-ray, ct, iv fluids, ecg…)" value="ecg, labs, troponin">
+              <button class="btn" onclick="Lab.selectCustom()">Use this patient</button>
+            </form>
+          </details>
+        </div>
+        <div class="lab-main">
+          <div class="card">
+            <div class="card-head"><h3>Reasoning technique</h3></div>
+            <div class="tech-grid" id="tech-grid"></div>
+            <div class="lab-actions">
+              <button class="btn primary" onclick="Lab.run()">▶ Run technique</button>
+              <button class="btn" onclick="Lab.compareAll()">⚖ Compare all 7 on this patient</button>
+              <span class="muted" id="lab-selected"></span>
+            </div>
+          </div>
+          <div class="card" id="lab-patient-card"></div>
+          <div class="card" id="lab-output"><div class="empty big">Choose a patient and a technique, then press <b>Run</b>.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MEMORY ================= -->
+    <section class="view" id="view-memory">
+      <div class="page-head">
+        <h2>💾 Memory</h2>
+        <p><b>Short-term memory</b> is each agent's working memory for the current shift (a sliding window of 8 items).
+          <b>Episodic memory</b> stores lessons from past cases and persists between shifts. It is searched with a
+          TF-IDF <b>vector index</b> (retrieval-augmented generation, RAG).</p>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-head"><h3>📚 Episodic memory (persistent)</h3><button class="btn tiny danger" onclick="Mem.reset()">Reset</button></div>
+          <div id="episodes"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>🔎 Test vector retrieval</h3></div>
+          <div class="search"><input id="mem-q" value="elderly diabetic man with indigestion and cold sweat"><button class="btn primary" onclick="Mem.search()">Search</button></div>
+          <div id="mem-results"><div class="empty">Search the episodic memory and the protocol knowledge base.</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>⚡ Short-term memory of each agent (last shift)</h3><span class="muted">oldest → newest, capacity 8</span></div>
+        <div id="stm"></div>
+      </div>
+    </section>
+
+    <!-- ================= EVAL ================= -->
+    <section class="view" id="view-eval">
+      <div class="page-head">
+        <h2>📊 Comparative evaluation</h2>
+        <p>All techniques run on the <b>same test cases</b> with the same LLM and temperature, with no memory and a fresh
+          state each time. Runs are repeated because the LLM is stochastic.</p>
+      </div>
+      <div class="card eval-config">
+        <div class="ec-col"><h4>Techniques</h4><div id="ev-techs" class="checks"></div></div>
+        <div class="ec-col"><h4>Test cases</h4><div id="ev-cases" class="checks two"></div></div>
+        <div class="ec-col narrow">
+          <h4>Repeats per case</h4>
+          <input type="number" id="ev-repeats" min="1" max="5" value="3">
+          <p class="muted" id="ev-estimate"></p>
+          <button class="btn primary" id="ev-run" onclick="Eval.run()">▶ Run evaluation</button>
+          <button class="btn danger" id="ev-stop" onclick="Eval.stop()" style="display:none">⏹ Stop</button>
+        </div>
+      </div>
+      <div class="card" id="ev-progress-card" style="display:none">
+        <div class="progress"><div id="ev-bar"></div></div>
+        <div class="ev-live" id="ev-live"></div>
+      </div>
+      <div id="ev-results"></div>
+    </section>
+
+    <!-- ================= ARCH ================= -->
+    <section class="view" id="view-arch">
+      <div class="page-head">
+        <h2>🗺️ System architecture</h2>
+        <p>Agents, communication channels, reasoning, memory and feedback loops. The animated dashed lines show the direction of information flow.</p>
+      </div>
+      <div class="card arch-card"><div id="arch-svg"></div></div>
+      <div class="card">
+        <h3>Where each requirement lives</h3>
+        <table class="tbl" id="req-table"></table>
+      </div>
+    </section>
+
+    <!-- ================= SETTINGS ================= -->
+    <section class="view" id="view-settings">
+      <div class="page-head">
+        <h2>🔌 AI connection: the agents' brain</h2>
+        <p>All agents reason with <b>Google Gemini</b>. The connection is pre-configured (<code>config.json</code> + the API key in <code>config.local.json</code>), so there is nothing to choose.</p>
+      </div>
+      <div class="card conn-card">
+        <div class="conn-big"><div class="conn-ico">🧠</div>
+          <div><div class="muted">Model</div><h3 id="set-model" style="margin:0">…</h3><div class="muted" id="set-meta"></div></div>
+          <button class="btn primary" onclick="Settings.test()" style="margin-left:auto">🔌 Test connection</button></div>
+        <div id="set-status" class="conn-status"></div>
+      </div>
+      <div class="card help">
+        <h3>How the connection works</h3>
+        <ul>
+          <li>Requests go to Gemini's OpenAI-compatible endpoint with <code>reasoning_effort = minimal</code>. This switches off hidden "thinking", so Input–Output, CoT, ToT and ReAct are compared fairly: all reasoning is visible in the prompts and answers.</li>
+          <li><b>At most 10 Gemini requests per run</b> (<code>max_gemini_requests</code> in <code>config.json</code>). A live-demo shift needs about 8 (one per patient), because the Safety Auditor checks with its rule checklist. After the limit, the agents continue on the offline simulated LLM automatically.</li>
+          <li>The comparative evaluation needs hundreds of calls, so it always runs on the offline simulated LLM.</li>
+          <li>Rate limits (HTTP 429) are handled automatically with back-off and retry.</li>
+          <li>If the internet or the API is unavailable <b>during the live demo</b>, the agents fall back to an offline simulated LLM so the presentation never freezes. The number of fallback calls is shown in the log. The evaluation never uses the fallback.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast"></div>
+<script src="js/core.js"></script>
+<script src="js/render.js"></script>
+<script src="js/live.js"></script>
+<script src="js/lab.js"></script>
+<script src="js/memory.js"></script>
+<script src="js/eval.js"></script>
+<script src="js/arch.js"></script>
+<script src="js/settings.js"></script>
+</body>
+</html>

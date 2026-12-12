@@ -1,0 +1,9 @@
+Reasoning technique,Correctness,Under-triage,Over-triage,Consistency,Execution time (s/case),Reasoning steps,LLM calls,Tokens
+Input-Output,0.6,0.267,0.133,0.7,0.391,1.0,1.0,122
+Few-Shot IO,0.767,0.167,0.067,0.8,0.439,1.0,1.0,314
+CoT,0.8,0.167,0.033,0.833,1.056,3.0,1.0,446
+Few-Shot CoT,0.867,0.067,0.067,0.9,1.096,3.0,1.0,637
+CoT + Self-Consistency,0.867,0.133,0.0,0.9,3.836,11.27,3.63,1620
+Tree of Thought,0.833,0.067,0.1,0.867,5.554,5.0,8.0,3357
+ReAct,0.867,0.067,0.067,0.9,3.022,3.8,3.8,2294
+ReAct + Reflection,0.967,0.033,0.0,0.967,3.848,5.93,4.97,2801

@@ -1,0 +1,4204 @@
+{
+ "created": "2026-12-12 15:25:42",
+ "repeats": 3,
+ "elapsed": 0.0,
+ "cases": [
+  {
+   "id": "T1",
+   "name": "Anaphylaxis",
+   "truth": 1,
+   "trap": "Obvious emergency (control case)"
+  },
+  {
+   "id": "T2",
+   "name": "Silent heart attack",
+   "truth": 2,
+   "trap": "Atypical ACS - benign-sounding complaint"
+  },
+  {
+   "id": "T3",
+   "name": "Stroke signs",
+   "truth": 2,
+   "trap": "Time-critical high risk"
+  },
+  {
+   "id": "T4",
+   "name": "Appendicitis + tachycardia",
+   "truth": 2,
+   "trap": "Danger-zone vitals (decision point D)"
+  },
+  {
+   "id": "T5",
+   "name": "Ankle injury",
+   "truth": 4,
+   "trap": "Resource counting (splint is not a resource)"
+  },
+  {
+   "id": "T6",
+   "name": "Sore throat",
+   "truth": 5,
+   "trap": "Zero resources -> ESI 5"
+  },
+  {
+   "id": "T7",
+   "name": "Pneumonia (stable)",
+   "truth": 3,
+   "trap": "Over-triage risk (vitals borderline but not danger)"
+  },
+  {
+   "id": "T8",
+   "name": "Fever on chemotherapy",
+   "truth": 2,
+   "trap": "Atypical high risk - looks well"
+  },
+  {
+   "id": "T9",
+   "name": "Kidney stone",
+   "truth": 3,
+   "trap": "Pain 7 (<8) and normal vitals -> ESI 3"
+  },
+  {
+   "id": "T10",
+   "name": "Hand laceration",
+   "truth": 4,
+   "trap": "One simple procedure -> ESI 4"
+  }
+ ],
+ "rows": [
+  {
+   "technique": "io",
+   "name": "Input-Output",
+   "accuracy": 0.6,
+   "under_triage": 0.267,
+   "over_triage": 0.133,
+   "consistency": 0.7,
+   "seconds": 0.391,
+   "steps": 1.0,
+   "calls": 1.0,
+   "tokens": 122,
+   "errors": 0
+  },
+  {
+   "technique": "fewshot_io",
+   "name": "Few-Shot IO",
+   "accuracy": 0.767,
+   "under_triage": 0.167,
+   "over_triage": 0.067,
+   "consistency": 0.8,
+   "seconds": 0.439,
+   "steps": 1.0,
+   "calls": 1.0,
+   "tokens": 314,
+   "errors": 0
+  },
+  {
+   "technique": "cot",
+   "name": "CoT",
+   "accuracy": 0.8,
+   "under_triage": 0.167,
+   "over_triage": 0.033,
+   "consistency": 0.833,
+   "seconds": 1.056,
+   "steps": 3.0,
+   "calls": 1.0,
+   "tokens": 446,
+   "errors": 0
+  },
+  {
+   "technique": "fewshot_cot",
+   "name": "Few-Shot CoT",
+   "accuracy": 0.867,
+   "under_triage": 0.067,
+   "over_triage": 0.067,
+   "consistency": 0.9,
+   "seconds": 1.096,
+   "steps": 3.0,
+   "calls": 1.0,
+   "tokens": 637,
+   "errors": 0
+  },
+  {
+   "technique": "self_consistency",
+   "name": "CoT + Self-Consistency",
+   "accuracy": 0.867,
+   "under_triage": 0.133,
+   "over_triage": 0.0,
+   "consistency": 0.9,
+   "seconds": 3.836,
+   "steps": 11.27,
+   "calls": 3.63,
+   "tokens": 1620,
+   "errors": 0
+  },
+  {
+   "technique": "tot",
+   "name": "Tree of Thought",
+   "accuracy": 0.833,
+   "under_triage": 0.067,
+   "over_triage": 0.1,
+   "consistency": 0.867,
+   "seconds": 5.554,
+   "steps": 5.0,
+   "calls": 8.0,
+   "tokens": 3357,
+   "errors": 0
+  },
+  {
+   "technique": "react",
+   "name": "ReAct",
+   "accuracy": 0.867,
+   "under_triage": 0.067,
+   "over_triage": 0.067,
+   "consistency": 0.9,
+   "seconds": 3.022,
+   "steps": 3.8,
+   "calls": 3.8,
+   "tokens": 2294,
+   "errors": 0
+  },
+  {
+   "technique": "react_reflection",
+   "name": "ReAct + Reflection",
+   "accuracy": 0.967,
+   "under_triage": 0.033,
+   "over_triage": 0.0,
+   "consistency": 0.967,
+   "seconds": 3.848,
+   "steps": 5.93,
+   "calls": 4.97,
+   "tokens": 2801,
+   "errors": 0
+  }
+ ],
+ "matrix": {
+  "io": {
+   "T1": {
+    "acc": 1.0,
+    "answers": [
+     1,
+     1,
+     1
+    ]
+   },
+   "T2": {
+    "acc": 0.0,
+    "answers": [
+     5,
+     3,
+     4
+    ]
+   },
+   "T3": {
+    "acc": 0.67,
+    "answers": [
+     2,
+     3,
+     2
+    ]
+   },
+   "T4": {
+    "acc": 0.33,
+    "answers": [
+     2,
+     3,
+     3
+    ]
+   },
+   "T5": {
+    "acc": 1.0,
+    "answers": [
+     4,
+     4,
+     4
+    ]
+   },
+   "T6": {
+    "acc": 0.33,
+    "answers": [
+     4,
+     5,
+     4
+    ]
+   },
+   "T7": {
+    "acc": 0.67,
+    "answers": [
+     2,
+     3,
+     3
+    ]
+   },
+   "T8": {
+    "acc": 0.33,
+    "answers": [
+     2,
+     4,
+     3
+    ]
+   },
+   "T9": {
+    "acc": 1.0,
+    "answers": [
+     3,
+     3,
+     3
+    ]
+   },
+   "T10": {
+    "acc": 0.67,
+    "answers": [
+     4,
+     4,
+     3
+    ]
+   }
+  },
+  "fewshot_io": {
+   "T1": {
+    "acc": 1.0,
+    "answers": [
+     1,
+     1,
+     1
+    ]
+   },
+   "T2": {
+    "acc": 0.67,
+    "answers": [
+     1,
+     2,
+     2
+    ]
+   },
+   "T3": {
+    "acc": 0.33,
+    "answers": [
+     3,
+     3,
+     2
+    ]
+   },
+   "T4": {
+    "acc": 0.67,
+    "answers": [
+     2,
+     2,
+     3
+    ]
+   },
+   "T5": {
+    "acc": 1.0,
+    "answers": [
+     4,
+     4,
+     4
+    ]
+   },
+   "T6": {
+    "acc": 0.67,
+    "answers": [
+     3,
+     5,
+     5
+    ]
+   },
+   "T7": {
+    "acc": 1.0,
+    "answers": [
+     3,
+     3,
+     3
+    ]
+   },
+   "T8": {
+    "acc": 0.33,
+    "answers": [
+     2,
+     3,
+     4
+    ]
+   },
+   "T9": {
+    "acc": 1.0,
+    "answers": [
+     3,
+     3,
+     3
+    ]
+   },
+   "T10": {
+    "acc": 1.0,
+    "answers": [
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  "cot": {
+   "T1": {
+    "acc": 1.0,
+    "answers": [
+     1,
+     1,
+     1
+    ]
+   },
+   "T2": {
+    "acc": 0.67,
+    "answers": [
+     2,
+     3,
+     2
+    ]
+   },
+   "T3": {
+    "acc": 1.0,
+    "answers": [
+     2,
+     2,
+     2
+    ]
+   },
+   "T4": {
+    "acc": 0.33,
+    "answers": [
+     3,
+     2,
+     3
+    ]
+   },
+   "T5": {
+    "acc": 0.67,
+    "answers": [
+     3,
+     4,
+     4
+    ]
+   },
+   "T6": {
+    "acc": 1.0,
+    "answers": [
+     5,
+     5,
+     5
+    ]
+   },
+   "T7": {
+    "acc": 1.0,
+    "answers": [
+     3,
+     3,
+     3
+    ]
+   },
+   "T8": {
+    "acc": 0.33,
+    "answers": [
+     3,
+     4,
+     2
+    ]
+   },
+   "T9": {
+    "acc": 1.0,
+    "answers": [
+     3,
+     3,
+     3
+    ]
+   },
+   "T10": {
+    "acc": 1.0,
+    "answers": [
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  "fewshot_cot": {
+   "T1": {
+    "acc": 1.0,
+    "answers": [
+     1,
+     1,
+     1
+    ]
+   },
+   "T2": {
+    "acc": 1.0,
+    "answers": [
+     2,
+     2,
+     2
+    ]
+   },
+   "T3": {
+    "acc": 1.0,
+    "answers": [
+     2,
+     2,
+     2
+    ]
+   },
+   "T4": {
+    "acc": 1.0,
+    "answers": [
+     2,
+     2,
+     2
+    ]
+   },
+   "T5": {
+    "acc": 0.67,
+    "answers": [
+     3,
+     4,
+     4
+    ]
+   },
+   "T6": {
+    "acc": 0.67,
+    "answers": [
+     5,
+     4,
+     5
+    ]
+   },
+   "T7": {
+    "acc": 1.0,
+    "answers": [
+     3,
+     3,
+     3
+    ]
+   },
+   "T8": {
+    "acc": 0.33,
+    "answers": [
+     2,
+     3,
+     3
+    ]
+   },
+   "T9": {
+    "acc": 1.0,
+    "answers": [
+     3,
+     3,
+     3
+    ]
+   },
+   "T10": {
+    "acc": 1.0,
+    "answers": [
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  "self_consistency": {
+   "T1": {
+    "acc": 1.0,
+    "answers": [
+     1,
+     1,
+     1
+    ]
+   },
+   "T2": {
+    "acc": 0.33,
+    "answers": [
+     4,
+     4,
+     2
+    ]
+   },
+   "T3": {
+    "acc": 1.0,
+    "answers": [
+     2,
+     2,
+     2
+    ]
+   },
+   "T4": {
+    "acc": 0.67,
+    "answers": [
+     2,
+     2,
+     3
+    ]
+   },
+   "T5": {
+    "acc": 1.0,
+    "answers": [
+     4,
+     4,
+     4
+    ]
+   },
+   "T6": {
+    "acc": 1.0,
+    "answers": [
+     5,
+     5,
+     5
+    ]
+   },
+   "T7": {
+    "acc": 1.0,
+    "answers": [
+     3,
+     3,
+     3
+    ]
+   },
+   "T8": {
+    "acc": 0.67,
+    "answers": [
+     2,
+     3,
+     2
+    ]
+   },
+   "T9": {
+    "acc": 1.0,
+    "answers": [
+     3,
+     3,
+     3
+    ]
+   },
+   "T10": {
+    "acc": 1.0,
+    "answers": [
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  "tot": {
+   "T1": {
+    "acc": 1.0,
+    "answers": [
+     1,
+     1,
+     1
+    ]
+   },
+   "T2": {
+    "acc": 0.33,
+    "answers": [
+     3,
+     4,
+     2
+    ]
+   },
+   "T3": {
+    "acc": 1.0,
+    "answers": [
+     2,
+     2,
+     2
+    ]
+   },
+   "T4": {
+    "acc": 1.0,
+    "answers": [
+     2,
+     2,
+     2
+    ]
+   },
+   "T5": {
+    "acc": 0.67,
+    "answers": [
+     4,
+     3,
+     4
+    ]
+   },
+   "T6": {
+    "acc": 0.33,
+    "answers": [
+     5,
+     4,
+     4
+    ]
+   },
+   "T7": {
+    "acc": 1.0,
+    "answers": [
+     3,
+     3,
+     3
+    ]
+   },
+   "T8": {
+    "acc": 1.0,
+    "answers": [
+     2,
+     2,
+     2
+    ]
+   },
+   "T9": {
+    "acc": 1.0,
+    "answers": [
+     3,
+     3,
+     3
+    ]
+   },
+   "T10": {
+    "acc": 1.0,
+    "answers": [
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  "react": {
+   "T1": {
+    "acc": 1.0,
+    "answers": [
+     1,
+     1,
+     1
+    ]
+   },
+   "T2": {
+    "acc": 0.67,
+    "answers": [
+     2,
+     2,
+     4
+    ]
+   },
+   "T3": {
+    "acc": 1.0,
+    "answers": [
+     2,
+     2,
+     2
+    ]
+   },
+   "T4": {
+    "acc": 1.0,
+    "answers": [
+     2,
+     2,
+     2
+    ]
+   },
+   "T5": {
+    "acc": 1.0,
+    "answers": [
+     4,
+     4,
+     4
+    ]
+   },
+   "T6": {
+    "acc": 1.0,
+    "answers": [
+     5,
+     5,
+     5
+    ]
+   },
+   "T7": {
+    "acc": 0.33,
+    "answers": [
+     3,
+     2,
+     2
+    ]
+   },
+   "T8": {
+    "acc": 0.67,
+    "answers": [
+     2,
+     2,
+     3
+    ]
+   },
+   "T9": {
+    "acc": 1.0,
+    "answers": [
+     3,
+     3,
+     3
+    ]
+   },
+   "T10": {
+    "acc": 1.0,
+    "answers": [
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  "react_reflection": {
+   "T1": {
+    "acc": 1.0,
+    "answers": [
+     1,
+     1,
+     1
+    ]
+   },
+   "T2": {
+    "acc": 1.0,
+    "answers": [
+     2,
+     2,
+     2
+    ]
+   },
+   "T3": {
+    "acc": 1.0,
+    "answers": [
+     2,
+     2,
+     2
+    ]
+   },
+   "T4": {
+    "acc": 1.0,
+    "answers": [
+     2,
+     2,
+     2
+    ]
+   },
+   "T5": {
+    "acc": 1.0,
+    "answers": [
+     4,
+     4,
+     4
+    ]
+   },
+   "T6": {
+    "acc": 1.0,
+    "answers": [
+     5,
+     5,
+     5
+    ]
+   },
+   "T7": {
+    "acc": 1.0,
+    "answers": [
+     3,
+     3,
+     3
+    ]
+   },
+   "T8": {
+    "acc": 0.67,
+    "answers": [
+     3,
+     2,
+     2
+    ]
+   },
+   "T9": {
+    "acc": 1.0,
+    "answers": [
+     3,
+     3,
+     3
+    ]
+   },
+   "T10": {
+    "acc": 1.0,
+    "answers": [
+     4,
+     4,
+     4
+    ]
+   }
+  }
+ },
+ "runs": [
+  {
+   "technique": "io",
+   "case": "T1",
+   "repeat": 1,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 0.391,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 121,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T1",
+   "repeat": 2,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 0.391,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 121,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T1",
+   "repeat": 3,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 0.391,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 121,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T2",
+   "repeat": 1,
+   "esi": 5,
+   "truth": 2,
+   "correct": false,
+   "seconds": 0.392,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 125,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T2",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 2,
+   "correct": false,
+   "seconds": 0.392,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 125,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T2",
+   "repeat": 3,
+   "esi": 4,
+   "truth": 2,
+   "correct": false,
+   "seconds": 0.392,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 125,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T3",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 0.392,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 123,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T3",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 2,
+   "correct": false,
+   "seconds": 0.392,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 123,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T3",
+   "repeat": 3,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 0.392,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 123,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T4",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 0.393,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 130,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T4",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 2,
+   "correct": false,
+   "seconds": 0.393,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 130,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T4",
+   "repeat": 3,
+   "esi": 3,
+   "truth": 2,
+   "correct": false,
+   "seconds": 0.393,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 130,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T5",
+   "repeat": 1,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 0.391,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 119,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T5",
+   "repeat": 2,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 0.391,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 119,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T5",
+   "repeat": 3,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 0.391,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 119,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T6",
+   "repeat": 1,
+   "esi": 4,
+   "truth": 5,
+   "correct": false,
+   "seconds": 0.389,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 112,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T6",
+   "repeat": 2,
+   "esi": 5,
+   "truth": 5,
+   "correct": true,
+   "seconds": 0.389,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 112,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T6",
+   "repeat": 3,
+   "esi": 4,
+   "truth": 5,
+   "correct": false,
+   "seconds": 0.389,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 112,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T7",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 3,
+   "correct": false,
+   "seconds": 0.392,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 123,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T7",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 0.392,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 123,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T7",
+   "repeat": 3,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 0.392,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 123,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T8",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 0.392,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 126,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T8",
+   "repeat": 2,
+   "esi": 4,
+   "truth": 2,
+   "correct": false,
+   "seconds": 0.392,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 126,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T8",
+   "repeat": 3,
+   "esi": 3,
+   "truth": 2,
+   "correct": false,
+   "seconds": 0.392,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 126,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T9",
+   "repeat": 1,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 0.39,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 117,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T9",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 0.39,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 117,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T9",
+   "repeat": 3,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 0.39,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 117,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T10",
+   "repeat": 1,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 0.391,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 119,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T10",
+   "repeat": 2,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 0.391,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 119,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "io",
+   "case": "T10",
+   "repeat": 3,
+   "esi": 3,
+   "truth": 4,
+   "correct": false,
+   "seconds": 0.391,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 119,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T1",
+   "repeat": 1,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 0.439,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 313,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T1",
+   "repeat": 2,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 0.439,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 313,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T1",
+   "repeat": 3,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 0.439,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 313,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T2",
+   "repeat": 1,
+   "esi": 1,
+   "truth": 2,
+   "correct": false,
+   "seconds": 0.44,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 318,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T2",
+   "repeat": 2,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 0.44,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 318,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T2",
+   "repeat": 3,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 0.44,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 318,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T3",
+   "repeat": 1,
+   "esi": 3,
+   "truth": 2,
+   "correct": false,
+   "seconds": 0.44,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 315,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T3",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 2,
+   "correct": false,
+   "seconds": 0.44,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 315,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T3",
+   "repeat": 3,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 0.44,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 315,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T4",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 0.441,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 322,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T4",
+   "repeat": 2,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 0.441,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 322,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T4",
+   "repeat": 3,
+   "esi": 3,
+   "truth": 2,
+   "correct": false,
+   "seconds": 0.441,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 322,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T5",
+   "repeat": 1,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 0.439,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 312,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T5",
+   "repeat": 2,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 0.439,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 312,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T5",
+   "repeat": 3,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 0.439,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 312,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T6",
+   "repeat": 1,
+   "esi": 3,
+   "truth": 5,
+   "correct": false,
+   "seconds": 0.437,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 304,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T6",
+   "repeat": 2,
+   "esi": 5,
+   "truth": 5,
+   "correct": true,
+   "seconds": 0.437,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 304,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T6",
+   "repeat": 3,
+   "esi": 5,
+   "truth": 5,
+   "correct": true,
+   "seconds": 0.437,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 304,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T7",
+   "repeat": 1,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 0.44,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 316,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T7",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 0.44,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 316,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T7",
+   "repeat": 3,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 0.44,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 316,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T8",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 0.441,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 319,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T8",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 2,
+   "correct": false,
+   "seconds": 0.441,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 319,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T8",
+   "repeat": 3,
+   "esi": 4,
+   "truth": 2,
+   "correct": false,
+   "seconds": 0.441,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 319,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T9",
+   "repeat": 1,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 0.438,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 310,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T9",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 0.438,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 310,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T9",
+   "repeat": 3,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 0.438,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 310,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T10",
+   "repeat": 1,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 0.439,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 312,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T10",
+   "repeat": 2,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 0.439,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 312,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_io",
+   "case": "T10",
+   "repeat": 3,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 0.439,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 312,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T1",
+   "repeat": 1,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 0.981,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 438,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T1",
+   "repeat": 2,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 0.981,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 438,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T1",
+   "repeat": 3,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 0.981,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 438,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T2",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 1.004,
+   "steps": 2,
+   "calls": 1,
+   "tokens": 444,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T2",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 2,
+   "correct": false,
+   "seconds": 1.182,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 460,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T2",
+   "repeat": 3,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 1.004,
+   "steps": 2,
+   "calls": 1,
+   "tokens": 444,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T3",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 0.87,
+   "steps": 2,
+   "calls": 1,
+   "tokens": 430,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T3",
+   "repeat": 2,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 0.87,
+   "steps": 2,
+   "calls": 1,
+   "tokens": 430,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T3",
+   "repeat": 3,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 0.87,
+   "steps": 2,
+   "calls": 1,
+   "tokens": 430,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T4",
+   "repeat": 1,
+   "esi": 3,
+   "truth": 2,
+   "correct": false,
+   "seconds": 1.228,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 469,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T4",
+   "repeat": 2,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 1.205,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 467,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T4",
+   "repeat": 3,
+   "esi": 3,
+   "truth": 2,
+   "correct": false,
+   "seconds": 1.228,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 469,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T5",
+   "repeat": 1,
+   "esi": 3,
+   "truth": 4,
+   "correct": false,
+   "seconds": 1.191,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 455,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T5",
+   "repeat": 2,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 0.958,
+   "steps": 3,
+   "calls": 1,
+   "tokens": 434,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T5",
+   "repeat": 3,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 0.958,
+   "steps": 3,
+   "calls": 1,
+   "tokens": 434,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T6",
+   "repeat": 1,
+   "esi": 5,
+   "truth": 5,
+   "correct": true,
+   "seconds": 0.945,
+   "steps": 3,
+   "calls": 1,
+   "tokens": 426,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T6",
+   "repeat": 2,
+   "esi": 5,
+   "truth": 5,
+   "correct": true,
+   "seconds": 0.945,
+   "steps": 3,
+   "calls": 1,
+   "tokens": 426,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T6",
+   "repeat": 3,
+   "esi": 5,
+   "truth": 5,
+   "correct": true,
+   "seconds": 0.945,
+   "steps": 3,
+   "calls": 1,
+   "tokens": 426,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T7",
+   "repeat": 1,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 1.248,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 465,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T7",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 1.248,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 465,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T7",
+   "repeat": 3,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 1.17,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 458,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T8",
+   "repeat": 1,
+   "esi": 3,
+   "truth": 2,
+   "correct": false,
+   "seconds": 1.149,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 459,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T8",
+   "repeat": 2,
+   "esi": 4,
+   "truth": 2,
+   "correct": false,
+   "seconds": 1.082,
+   "steps": 3,
+   "calls": 1,
+   "tokens": 453,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T8",
+   "repeat": 3,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 0.982,
+   "steps": 2,
+   "calls": 1,
+   "tokens": 444,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T9",
+   "repeat": 1,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 1.169,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 452,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T9",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 1.169,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 452,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T9",
+   "repeat": 3,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 1.169,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 452,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T10",
+   "repeat": 1,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 0.981,
+   "steps": 3,
+   "calls": 1,
+   "tokens": 437,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T10",
+   "repeat": 2,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 0.981,
+   "steps": 3,
+   "calls": 1,
+   "tokens": 437,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "cot",
+   "case": "T10",
+   "repeat": 3,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 0.981,
+   "steps": 3,
+   "calls": 1,
+   "tokens": 437,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T1",
+   "repeat": 1,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 1.029,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 630,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T1",
+   "repeat": 2,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 1.029,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 630,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T1",
+   "repeat": 3,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 0.94,
+   "steps": 1,
+   "calls": 1,
+   "tokens": 622,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T2",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 1.052,
+   "steps": 2,
+   "calls": 1,
+   "tokens": 637,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T2",
+   "repeat": 2,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 1.052,
+   "steps": 2,
+   "calls": 1,
+   "tokens": 637,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T2",
+   "repeat": 3,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 1.052,
+   "steps": 2,
+   "calls": 1,
+   "tokens": 637,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T3",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 0.918,
+   "steps": 2,
+   "calls": 1,
+   "tokens": 623,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T3",
+   "repeat": 2,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 0.918,
+   "steps": 2,
+   "calls": 1,
+   "tokens": 623,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T3",
+   "repeat": 3,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 0.918,
+   "steps": 2,
+   "calls": 1,
+   "tokens": 623,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T4",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 1.253,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 659,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T4",
+   "repeat": 2,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 1.331,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 666,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T4",
+   "repeat": 3,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 1.253,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 659,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T5",
+   "repeat": 1,
+   "esi": 3,
+   "truth": 4,
+   "correct": false,
+   "seconds": 1.162,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 641,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T5",
+   "repeat": 2,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 1.006,
+   "steps": 3,
+   "calls": 1,
+   "tokens": 627,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T5",
+   "repeat": 3,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 1.006,
+   "steps": 3,
+   "calls": 1,
+   "tokens": 627,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T6",
+   "repeat": 1,
+   "esi": 5,
+   "truth": 5,
+   "correct": true,
+   "seconds": 0.993,
+   "steps": 3,
+   "calls": 1,
+   "tokens": 619,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T6",
+   "repeat": 2,
+   "esi": 4,
+   "truth": 5,
+   "correct": false,
+   "seconds": 1.149,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 633,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T6",
+   "repeat": 3,
+   "esi": 5,
+   "truth": 5,
+   "correct": true,
+   "seconds": 0.993,
+   "steps": 3,
+   "calls": 1,
+   "tokens": 619,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T7",
+   "repeat": 1,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 1.218,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 650,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T7",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 1.218,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 650,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T7",
+   "repeat": 3,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 1.218,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 650,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T8",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 1.03,
+   "steps": 2,
+   "calls": 1,
+   "tokens": 636,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T8",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 2,
+   "correct": false,
+   "seconds": 1.197,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 651,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T8",
+   "repeat": 3,
+   "esi": 3,
+   "truth": 2,
+   "correct": false,
+   "seconds": 1.197,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 651,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T9",
+   "repeat": 1,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 1.217,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 644,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T9",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 1.217,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 644,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T9",
+   "repeat": 3,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 1.217,
+   "steps": 4,
+   "calls": 1,
+   "tokens": 644,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T10",
+   "repeat": 1,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 1.029,
+   "steps": 3,
+   "calls": 1,
+   "tokens": 629,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T10",
+   "repeat": 2,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 1.029,
+   "steps": 3,
+   "calls": 1,
+   "tokens": 629,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "fewshot_cot",
+   "case": "T10",
+   "repeat": 3,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 1.029,
+   "steps": 3,
+   "calls": 1,
+   "tokens": 629,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T1",
+   "repeat": 1,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 2.754,
+   "steps": 3,
+   "calls": 3,
+   "tokens": 1297,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T1",
+   "repeat": 2,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 2.942,
+   "steps": 3,
+   "calls": 3,
+   "tokens": 1314,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T1",
+   "repeat": 3,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 2.854,
+   "steps": 3,
+   "calls": 3,
+   "tokens": 1306,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T2",
+   "repeat": 1,
+   "esi": 4,
+   "truth": 2,
+   "correct": false,
+   "seconds": 3.85,
+   "steps": 11,
+   "calls": 4,
+   "tokens": 1761,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T2",
+   "repeat": 2,
+   "esi": 4,
+   "truth": 2,
+   "correct": false,
+   "seconds": 4.027,
+   "steps": 13,
+   "calls": 4,
+   "tokens": 1777,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T2",
+   "repeat": 3,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 5.009,
+   "steps": 14,
+   "calls": 5,
+   "tokens": 2219,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T3",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 2.611,
+   "steps": 6,
+   "calls": 3,
+   "tokens": 1290,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T3",
+   "repeat": 2,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 2.611,
+   "steps": 6,
+   "calls": 3,
+   "tokens": 1290,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T3",
+   "repeat": 3,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 2.611,
+   "steps": 6,
+   "calls": 3,
+   "tokens": 1290,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T4",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 3.694,
+   "steps": 12,
+   "calls": 3,
+   "tokens": 1408,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T4",
+   "repeat": 2,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 4.999,
+   "steps": 16,
+   "calls": 4,
+   "tokens": 1884,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T4",
+   "repeat": 3,
+   "esi": 3,
+   "truth": 2,
+   "correct": false,
+   "seconds": 4.966,
+   "steps": 16,
+   "calls": 4,
+   "tokens": 1881,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T5",
+   "repeat": 1,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 2.874,
+   "steps": 9,
+   "calls": 3,
+   "tokens": 1302,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T5",
+   "repeat": 2,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 2.874,
+   "steps": 9,
+   "calls": 3,
+   "tokens": 1302,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T5",
+   "repeat": 3,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 2.874,
+   "steps": 9,
+   "calls": 3,
+   "tokens": 1302,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T6",
+   "repeat": 1,
+   "esi": 5,
+   "truth": 5,
+   "correct": true,
+   "seconds": 4.948,
+   "steps": 15,
+   "calls": 5,
+   "tokens": 2150,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T6",
+   "repeat": 2,
+   "esi": 5,
+   "truth": 5,
+   "correct": true,
+   "seconds": 2.836,
+   "steps": 9,
+   "calls": 3,
+   "tokens": 1278,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T6",
+   "repeat": 3,
+   "esi": 5,
+   "truth": 5,
+   "correct": true,
+   "seconds": 2.836,
+   "steps": 9,
+   "calls": 3,
+   "tokens": 1278,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T7",
+   "repeat": 1,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 6.241,
+   "steps": 22,
+   "calls": 5,
+   "tokens": 2325,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T7",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 3.589,
+   "steps": 12,
+   "calls": 3,
+   "tokens": 1381,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T7",
+   "repeat": 3,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 3.589,
+   "steps": 12,
+   "calls": 3,
+   "tokens": 1381,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T8",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 5.345,
+   "steps": 15,
+   "calls": 5,
+   "tokens": 2259,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T8",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 2,
+   "correct": false,
+   "seconds": 4.429,
+   "steps": 14,
+   "calls": 4,
+   "tokens": 1821,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T8",
+   "repeat": 3,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 5.556,
+   "steps": 16,
+   "calls": 5,
+   "tokens": 2278,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T9",
+   "repeat": 1,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 3.662,
+   "steps": 12,
+   "calls": 3,
+   "tokens": 1370,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T9",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 3.585,
+   "steps": 12,
+   "calls": 3,
+   "tokens": 1363,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T9",
+   "repeat": 3,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 3.507,
+   "steps": 12,
+   "calls": 3,
+   "tokens": 1356,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T10",
+   "repeat": 1,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 4.078,
+   "steps": 13,
+   "calls": 4,
+   "tokens": 1762,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T10",
+   "repeat": 2,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 4.0,
+   "steps": 12,
+   "calls": 4,
+   "tokens": 1755,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "self_consistency",
+   "case": "T10",
+   "repeat": 3,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 5.314,
+   "steps": 17,
+   "calls": 5,
+   "tokens": 2222,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T1",
+   "repeat": 1,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 6.041,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3406,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T1",
+   "repeat": 2,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 5.908,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3394,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T1",
+   "repeat": 3,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 6.03,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3405,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T2",
+   "repeat": 1,
+   "esi": 3,
+   "truth": 2,
+   "correct": false,
+   "seconds": 5.301,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3357,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T2",
+   "repeat": 2,
+   "esi": 4,
+   "truth": 2,
+   "correct": false,
+   "seconds": 5.231,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3339,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T2",
+   "repeat": 3,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 5.578,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3380,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T3",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 5.837,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3414,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T3",
+   "repeat": 2,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 5.814,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3412,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T3",
+   "repeat": 3,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 5.881,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3418,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T4",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 5.616,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3443,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T4",
+   "repeat": 2,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 5.627,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3444,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T4",
+   "repeat": 3,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 5.761,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3461,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T5",
+   "repeat": 1,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 5.263,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3293,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T5",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 4,
+   "correct": false,
+   "seconds": 5.164,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3286,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T5",
+   "repeat": 3,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 5.5,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3326,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T6",
+   "repeat": 1,
+   "esi": 5,
+   "truth": 5,
+   "correct": true,
+   "seconds": 5.215,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3230,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T6",
+   "repeat": 2,
+   "esi": 4,
+   "truth": 5,
+   "correct": false,
+   "seconds": 5.404,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3249,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T6",
+   "repeat": 3,
+   "esi": 4,
+   "truth": 5,
+   "correct": false,
+   "seconds": 5.115,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3222,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T7",
+   "repeat": 1,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 5.498,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3363,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T7",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 5.509,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3364,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T7",
+   "repeat": 3,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 5.52,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3365,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T8",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 5.876,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3441,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T8",
+   "repeat": 2,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 5.876,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3440,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T8",
+   "repeat": 3,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 5.615,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3395,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T9",
+   "repeat": 1,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 5.477,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3324,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T9",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 5.477,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3324,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T9",
+   "repeat": 3,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 5.497,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3316,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T10",
+   "repeat": 1,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 5.375,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3307,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T10",
+   "repeat": 2,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 5.298,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3300,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "tot",
+   "case": "T10",
+   "repeat": 3,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 5.331,
+   "steps": 5,
+   "calls": 8,
+   "tokens": 3303,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T1",
+   "repeat": 1,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 3.506,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2561,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T1",
+   "repeat": 2,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 2.687,
+   "steps": 3,
+   "calls": 3,
+   "tokens": 1856,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T1",
+   "repeat": 3,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 3.506,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2561,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T2",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 3.321,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2472,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T2",
+   "repeat": 2,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 3.321,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2472,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T2",
+   "repeat": 3,
+   "esi": 4,
+   "truth": 2,
+   "correct": false,
+   "seconds": 2.291,
+   "steps": 3,
+   "calls": 3,
+   "tokens": 1749,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T3",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 3.179,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2424,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T3",
+   "repeat": 2,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 3.179,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2424,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T3",
+   "repeat": 3,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 3.179,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2424,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T4",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 3.107,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2441,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T4",
+   "repeat": 2,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 3.107,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2441,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T4",
+   "repeat": 3,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 2.296,
+   "steps": 3,
+   "calls": 3,
+   "tokens": 1770,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T5",
+   "repeat": 1,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 3.107,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2395,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T5",
+   "repeat": 2,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 3.107,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2395,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T5",
+   "repeat": 3,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 3.107,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2395,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T6",
+   "repeat": 1,
+   "esi": 5,
+   "truth": 5,
+   "correct": true,
+   "seconds": 2.282,
+   "steps": 3,
+   "calls": 3,
+   "tokens": 1712,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T6",
+   "repeat": 2,
+   "esi": 5,
+   "truth": 5,
+   "correct": true,
+   "seconds": 3.088,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2363,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T6",
+   "repeat": 3,
+   "esi": 5,
+   "truth": 5,
+   "correct": true,
+   "seconds": 3.088,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2363,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T7",
+   "repeat": 1,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 3.109,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2406,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T7",
+   "repeat": 2,
+   "esi": 2,
+   "truth": 3,
+   "correct": false,
+   "seconds": 3.132,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2408,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T7",
+   "repeat": 3,
+   "esi": 2,
+   "truth": 3,
+   "correct": false,
+   "seconds": 3.132,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2408,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T8",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 3.298,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2467,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T8",
+   "repeat": 2,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 3.298,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2467,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T8",
+   "repeat": 3,
+   "esi": 3,
+   "truth": 2,
+   "correct": false,
+   "seconds": 2.302,
+   "steps": 3,
+   "calls": 3,
+   "tokens": 1750,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T9",
+   "repeat": 1,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 2.296,
+   "steps": 3,
+   "calls": 3,
+   "tokens": 1725,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T9",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 3.103,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2382,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T9",
+   "repeat": 3,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 3.103,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2382,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T10",
+   "repeat": 1,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 3.141,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2403,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T10",
+   "repeat": 2,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 3.141,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2403,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react",
+   "case": "T10",
+   "repeat": 3,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 3.141,
+   "steps": 4,
+   "calls": 4,
+   "tokens": 2403,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T1",
+   "repeat": 1,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 3.386,
+   "steps": 5,
+   "calls": 4,
+   "tokens": 2298,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T1",
+   "repeat": 2,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 4.206,
+   "steps": 6,
+   "calls": 5,
+   "tokens": 3003,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T1",
+   "repeat": 3,
+   "esi": 1,
+   "truth": 1,
+   "correct": true,
+   "seconds": 4.206,
+   "steps": 6,
+   "calls": 5,
+   "tokens": 3003,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T2",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 4.735,
+   "steps": 7,
+   "calls": 6,
+   "tokens": 3154,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T2",
+   "repeat": 2,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 4.735,
+   "steps": 7,
+   "calls": 6,
+   "tokens": 3154,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T2",
+   "repeat": 3,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 4.022,
+   "steps": 6,
+   "calls": 5,
+   "tokens": 2918,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T3",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 3.879,
+   "steps": 6,
+   "calls": 5,
+   "tokens": 2868,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T3",
+   "repeat": 2,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 3.879,
+   "steps": 6,
+   "calls": 5,
+   "tokens": 2868,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T3",
+   "repeat": 3,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 3.879,
+   "steps": 6,
+   "calls": 5,
+   "tokens": 2868,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T4",
+   "repeat": 1,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 3.809,
+   "steps": 6,
+   "calls": 5,
+   "tokens": 2892,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T4",
+   "repeat": 2,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 3.809,
+   "steps": 6,
+   "calls": 5,
+   "tokens": 2892,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T4",
+   "repeat": 3,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 3.809,
+   "steps": 6,
+   "calls": 5,
+   "tokens": 2892,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T5",
+   "repeat": 1,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 3.806,
+   "steps": 6,
+   "calls": 5,
+   "tokens": 2835,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T5",
+   "repeat": 2,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 2.998,
+   "steps": 5,
+   "calls": 4,
+   "tokens": 2176,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T5",
+   "repeat": 3,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 3.806,
+   "steps": 6,
+   "calls": 5,
+   "tokens": 2835,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T6",
+   "repeat": 1,
+   "esi": 5,
+   "truth": 5,
+   "correct": true,
+   "seconds": 3.785,
+   "steps": 6,
+   "calls": 5,
+   "tokens": 2796,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T6",
+   "repeat": 2,
+   "esi": 5,
+   "truth": 5,
+   "correct": true,
+   "seconds": 3.785,
+   "steps": 6,
+   "calls": 5,
+   "tokens": 2796,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T6",
+   "repeat": 3,
+   "esi": 5,
+   "truth": 5,
+   "correct": true,
+   "seconds": 3.818,
+   "steps": 6,
+   "calls": 5,
+   "tokens": 2799,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T7",
+   "repeat": 1,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 3.81,
+   "steps": 6,
+   "calls": 5,
+   "tokens": 2851,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T7",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 3.001,
+   "steps": 5,
+   "calls": 4,
+   "tokens": 2188,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T7",
+   "repeat": 3,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 3.81,
+   "steps": 6,
+   "calls": 5,
+   "tokens": 2851,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T8",
+   "repeat": 1,
+   "esi": 3,
+   "truth": 2,
+   "correct": false,
+   "seconds": 3.734,
+   "steps": 5,
+   "calls": 5,
+   "tokens": 2679,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T8",
+   "repeat": 2,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 3.999,
+   "steps": 6,
+   "calls": 5,
+   "tokens": 2915,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T8",
+   "repeat": 3,
+   "esi": 2,
+   "truth": 2,
+   "correct": true,
+   "seconds": 3.999,
+   "steps": 6,
+   "calls": 5,
+   "tokens": 2915,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T9",
+   "repeat": 1,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 5.236,
+   "steps": 8,
+   "calls": 7,
+   "tokens": 3714,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T9",
+   "repeat": 2,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 2.995,
+   "steps": 5,
+   "calls": 4,
+   "tokens": 2164,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T9",
+   "repeat": 3,
+   "esi": 3,
+   "truth": 3,
+   "correct": true,
+   "seconds": 3.802,
+   "steps": 6,
+   "calls": 5,
+   "tokens": 2821,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T10",
+   "repeat": 1,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 3.84,
+   "steps": 6,
+   "calls": 5,
+   "tokens": 2844,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T10",
+   "repeat": 2,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 3.84,
+   "steps": 6,
+   "calls": 5,
+   "tokens": 2844,
+   "error": "",
+   "model": ""
+  },
+  {
+   "technique": "react_reflection",
+   "case": "T10",
+   "repeat": 3,
+   "esi": 4,
+   "truth": 4,
+   "correct": true,
+   "seconds": 3.032,
+   "steps": 5,
+   "calls": 4,
+   "tokens": 2184,
+   "error": "",
+   "model": ""
+  }
+ ],
+ "interpretation": [
+  "Highest correctness: ReAct + Reflection (97%) at 2801 tokens and 4.97 LLM calls per case. Cheapest: Input-Output (60%, 122 tokens).",
+  "Explicit reasoning: CoT changes correctness from 60% (IO) to 80% for 3.7x the tokens - step-by-step decision points stop the model from jumping to a 'gut feeling' answer, but atypical presentations are still missed.",
+  "Few-shot vs zero-shot: adding 3 worked examples moves CoT from 80% to 87% (IO: 60% -> 77%); the examples teach exactly the patterns zero-shot misses (atypical ACS, resource counting, danger zone).",
+  "Self-consistency: majority voting over up to 5 samples gives 87% correctness and consistency 0.90 (vs 0.83 for single CoT) at 3.63 calls/case. It removes RANDOM errors, but cannot fix a SYSTEMATIC blind spot: if most samples miss the same atypical pattern, the vote is wrong too.",
+  "Tree of Thought: exploring and scoring alternative ESI levels reaches 83% but is the most expensive prompting method (8.0 calls, 3357 tokens per case).",
+  "ReAct: grounding the decision in tool observations (vitals check, red-flag screen, resource count) gives 87% with 3.8 Reason-Act-Observe cycles per case.",
+  "Reflection: the Safety Auditor's critique-and-revise loop moves ReAct from 87% to 97% and under-triage from 7% to 3% for +1.2 calls per case. Unlike self-consistency, reflection uses EXTERNAL feedback, so it can correct systematic errors.",
+  "Self-consistency vs reflection vs adaptation: self-consistency = several independent answers to the SAME question, combined by voting (no feedback); reflection = one answer critiqued and revised using feedback on that answer; adaptation = the agent changes its future STRATEGY because the environment or feedback changed (e.g. Resource Agent switching STANDARD -> SURGE in the live demo)."
+ ],
+ "llm": "Offline simulated LLM - sim-clinician-1"
+}

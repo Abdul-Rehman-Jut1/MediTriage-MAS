@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MediTriage-MAS: Technical Report</title>
+<style>
+  @page{size:A4;margin:16mm}
+  body{font:11.5pt/1.55 "Segoe UI",Inter,Arial,sans-serif;color:#0f172a;max-width:900px;margin:0 auto;padding:30px}
+  h1{font-size:26pt;margin:0;letter-spacing:-.5px}
+  h2{font-size:15.5pt;margin:28px 0 8px;padding-bottom:4px;border-bottom:3px solid #0ea5a4;page-break-after:avoid}
+  h3{font-size:12.5pt;margin:16px 0 6px;color:#3730a3}
+  table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:10.2pt;page-break-inside:avoid}
+  th{background:#0f172a;color:#fff;text-align:left;padding:6px 8px}
+  td{border-bottom:1px solid #e2e8f0;padding:5px 8px;vertical-align:top}
+  tr:nth-child(even) td{background:#f8fafc}
+  code,pre{font-family:Consolas,monospace;font-size:9.4pt}
+  code{background:#eef2ff;color:#3730a3;padding:0 4px;border-radius:4px}
+  pre{background:#0b1220;color:#cbd5e1;padding:10px 12px;border-radius:8px;white-space:pre-wrap;page-break-inside:avoid}
+  .cover{border-radius:18px;padding:28px;background:linear-gradient(135deg,#ccfbf1,#e0e7ff);margin-bottom:20px}
+  .cover p{margin:4px 0}
+  .muted{color:#64748b}
+  .note{background:#fff7ed;border-left:4px solid #f97316;padding:10px 14px;border-radius:8px;margin:10px 0}
+  .ok{background:#ecfdf5;border-left:4px solid #10b981;padding:10px 14px;border-radius:8px;margin:10px 0}
+  img{max-width:100%;border:1px solid #e2e8f0;border-radius:12px}
+  .e{display:inline-block;color:#fff;font-weight:700;border-radius:5px;padding:0 6px;font-size:9pt}
+  .e1{background:#e11d48}.e2{background:#f97316}.e3{background:#eab308;color:#422006}.e4{background:#16a34a}.e5{background:#0ea5e9}
+  .best{font-weight:800;color:#047857}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="muted" style="font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:9pt">University of Central Punjab · Agent Based Modeling · Assignment 3</div>
+  <h1>MediTriage-MAS</h1>
+  <p style="font-size:13.5pt">An LLM-based Multi-Agent System for Emergency Department triage and bed coordination</p>
+  <p class="muted">Group members: ____________________ (Reg. No. __________) · ____________________ (Reg. No. __________) · ____________________ (Reg. No. __________)</p>
+</div>
+
+<h2>1. Problem and use case</h2>
+<p>Emergency departments (EDs) must decide, under time pressure, <b>who is seen first</b> (triage) and <b>where each
+patient goes</b> (bed management). We use the 5-level <b>Emergency Severity Index (ESI)</b>:
+<span class="e e1">1</span> resuscitation, <span class="e e2">2</span> emergent/high-risk, <span class="e e3">3</span> urgent
+(2 or more resources), <span class="e e4">4</span> one resource, <span class="e e5">5</span> no resources.
+<b>Under-triage</b>, where a patient is rated less urgent than they really are, is the dangerous error. A classic trap is the
+<i>silent heart attack</i>: an elderly diabetic woman who only reports "tiredness and nausea".</p>
+<p>The ESI decision rules (decision points A–D) are coded deterministically in <code>backend/knowledge.py</code>. They give
+an objective <b>ground truth</b> for every case, which makes correctness measurable.</p>
+
+<h2>2. Architecture</h2>
+<img src="architecture.svg" alt="System architecture">
+<p class="muted">Figure 1: Five agents communicate through a message bus (direct, broadcast, request–response) and a shared
+blackboard. The Triage Agent reasons with an LLM, the Safety Auditor closes a reflection loop, the Resource Agent acts on
+the environment, and memory plus tools support all of them.</p>
+
+<h3>2.1 Agents</h3>
+<table>
+<tr><th>Agent</th><th>Role and responsibilities</th><th>Decisions it makes</th></tr>
+<tr><td>👁️ Sentinel</td><td>Observation agent. Each tick it perceives arrivals, vital-sign changes, discharges and occupancy, then updates its beliefs and short-term memory.</td><td>Is this a deterioration? (HR rise of 15 or more, or SBP fall of 15 or more, against its STM) → raise alert; what to broadcast.</td></tr>
+<tr><td>🧭 Coordinator</td><td>Runs the main decision loop. Prioritises the work-list, requests triage and beds, sends feedback, checks the stopping conditions.</td><td>Priority order (deterioration > waiting > new); whether a placement was unsafe → feedback; when to stop.</td></tr>
+<tr><td>🧠 Triage Agent</td><td>LLM reasoner. Assigns the ESI level with the selected technique, using STM trends and episodic lessons.</td><td>ESI 1–5; whether to accept the auditor's critique and revise; what lesson to store.</td></tr>
+<tr><td>🛡️ Safety Auditor</td><td>Reflection agent. Critiques each triage decision with a protocol-based safety checklist (in the evaluation's ReAct + Reflection an LLM critic is added).</td><td>APPROVE or REVISE, plus the list of weaknesses.</td></tr>
+<tr><td>🛏️ Resource Agent</td><td>Planner and adaptive agent. Places patients with a ReAct-style planning loop and manages the STANDARD/SURGE strategy.</td><td>Which bed; transfer to ICU; move a stable patient to the hallway; switch strategy.</td></tr>
+</table>
+
+<h3>2.2 Communication: four mechanisms (<code>backend/communication.py</code>)</h3>
+<table>
+<tr><th>Mechanism</th><th>Implementation</th><th>Used for (example from the log)</th></tr>
+<tr><td>Direct messaging</td><td><code>MessageBus.send</code>: point-to-point into the recipient's inbox</td><td><code>Coordinator → Resource Agent [feedback] P-103 deteriorated in waiting room</code></td></tr>
+<tr><td>Broadcast (pub/sub)</td><td><code>MessageBus.broadcast</code>: topic subscriptions</td><td><code>Sentinel → * [alert.deterioration] ALERT P-103 deteriorating</code></td></tr>
+<tr><td>Request–response</td><td><code>MessageBus.request</code>: synchronous call with a correlated reply (<code>reply_to</code>)</td><td><code>Coordinator → Triage Agent [request/triage]</code> … <code>[response] P-102 → ESI 2</code></td></tr>
+<tr><td>Shared state</td><td><code>Blackboard.write/read</code></td><td><code>Coordinator → Blackboard triage/P-102 = ESI 2</code></td></tr>
+</table>
+
+<h3>2.3 Environment</h3>
+<p><code>backend/environment.py</code> simulates one ED shift. It has Resus (2 beds), Acute (4), Fast-track (3), Hallway (2,
+surge only), a waiting room and ICU. Seven new patients arrive over 8 ticks, one patient's vitals deteriorate, and
+existing patients are discharged. Agents learn about the world only by observing it (Sentinel) or by acting on it (Resource Agent).</p>
+
+<h2>3. Reasoning and loops</h2>
+<table>
+<tr><th>Loop</th><th>Purpose</th><th>Workflow</th><th>Explicit stopping condition</th></tr>
+<tr><td>Main shift loop (<code>runtime.py</code>)</td><td>Advance the world and let the agents act</td><td>advance → observe → adapt → coordinate (triage → reflect → place)</td><td>(1) all scheduled patients arrived and the waiting room is empty; (2) max 15 ticks; (3) user stop</td></tr>
+<tr><td>Reflection loop (Triage ↔ Auditor)</td><td>Detect and correct weak decisions</td><td>audit → REVISE → revise → audit …</td><td>Auditor APPROVES, or 2 revision rounds reached</td></tr>
+<tr><td>ReAct loop</td><td>Ground the decision in tool observations</td><td>Thought → Action(tool) → Observation …</td><td>"Final Answer"; max 6 cycles (then forced answer); same action repeated (loop guard)</td></tr>
+<tr><td>Self-consistency loop</td><td>Reduce random errors</td><td>draw CoT samples, vote</td><td>5 samples, or early stop when one level has a strict majority</td></tr>
+<tr><td>Tree of Thought search</td><td>Explore alternatives</td><td>generate 3 → score → prune to 2 → expand → score</td><td>Fixed depth 2 (search budget)</td></tr>
+<tr><td>Resource planner</td><td>Find a bed, with adaptive fall-backs</td><td>find_free_bed → transfer/move → find again</td><td>Bed found, or 6 steps (then waiting room)</td></tr>
+</table>
+
+<h3>3.1 Reasoning techniques (<code>backend/reasoning.py</code>)</h3>
+<table>
+<tr><th>Technique</th><th>Implementation</th></tr>
+<tr><td>Input–Output (baseline)</td><td>One zero-shot prompt: "Reply ONLY with ESI: n". No reasoning procedure.</td></tr>
+<tr><td>Chain of Thought</td><td>The prompt includes the ESI guide and asks for one line per decision point (A, B, C, D) and then "Final ESI". Each step is parsed and logged.</td></tr>
+<tr><td>Few-Shot</td><td>Three worked examples (atypical heart attack, resource counting, danger-zone vitals), different from the test cases. Used with IO and with CoT, so it can be compared with zero-shot.</td></tr>
+<tr><td>CoT + Self-Consistency</td><td>Up to 5 independent CoT samples at temperature 0.9. Majority vote; a tie goes to the <b>more urgent</b> level (safety-first justification). Early stop on a strict majority.</td></tr>
+<tr><td>Tree of Thought</td><td>Depth 1: generate 3 different candidate ESI levels. An evaluator prompt scores each 0–10 and penalises under-triage. The best 2 are kept (beam) and the rest pruned. Depth 2: a verification thought may correct each survivor, which is then re-scored. The best leaf is selected (ties go to the more urgent level).</td></tr>
+<tr><td>ReAct</td><td>Tools: <code>check_vitals</code>, <code>screen_red_flags</code>, <code>estimate_resources</code>, <code>lookup_protocol</code> (RAG), <code>recall_memory</code> (episodic). Thought/Action/Observation format with termination rules.</td></tr>
+<tr><td>Reflection</td><td><code>critique_once</code> (safety checklist plus LLM critic, giving APPROVE or REVISE with issues) and <code>revise_once</code> (the model revises using the feedback). Used by the Safety Auditor in the demo and as "ReAct + Reflection" in the evaluation.</td></tr>
+</table>
+
+<h3>3.2 Memory (<code>backend/memory.py</code>)</h3>
+<ul>
+<li><b>Short-term memory</b>: each agent keeps a sliding window of its last 8 observations, messages and decisions. The
+Sentinel compares new vitals with the stored ones to detect a trend. The Triage Agent puts the previous assessment into its
+prompt. The Resource Agent keeps its last occupancy readings and switches to SURGE if two consecutive readings are at or above its threshold.</li>
+<li><b>Episodic memory</b>: persistent JSON (<code>data/episodic_memory.json</code>). When the auditor corrects a decision,
+the Triage Agent stores a lesson. When feedback shows a bad placement, the Resource Agent stores one too.
+Lessons are retrieved by <b>vector similarity</b> (a TF-IDF vector index with cosine similarity) and injected into later prompts or plans.</li>
+<li><b>RAG</b>: the same vector index serves a triage-protocol knowledge base through the <code>lookup_protocol</code> tool.</li>
+</ul>
+
+<h2>4. Practical demonstration (end-to-end run)</h2>
+<p>Full logs: <code>docs/execution_logs/shift1_empty_memory.log</code> and <code>shift2_with_episodic_memory.log</code>.
+Brain: <b>Google Gemini 3.1 Flash-Lite</b> (maximum 10 requests per run); Triage Agent technique: CoT. Key moments:</p>
+<table>
+<tr><th>Tick</th><th>What happens</th><th>Components shown</th></tr>
+<tr><td>1–2</td><td>The Sentinel observes arrivals and broadcasts them. The Coordinator requests triage (request–response). Every draft is
+sent to the Safety Auditor, which runs its safety checklist, then answers APPROVE or REVISE. <b>Fatima (P-102)</b>, 68F diabetic,
+"tired and nauseous", is recognised as an atypical heart attack (<span class="e e2">ESI 2</span>). The confirmed pattern is stored in
+episodic memory.</td><td>Observation, broadcast, request–response, shared state, reflection, episodic store</td></tr>
+<tr><td>3</td><td><b>Usman (P-103)</b> is <span class="e e3">ESI 3</span>, but Acute is full. Under the STANDARD policy the Resource Agent's
+planner puts him in the WAITING room. This is the <b>initially sub-optimal decision</b>.</td><td>ReAct planning loop, action</td></tr>
+<tr><td>4</td><td>The Sentinel re-checks Usman: HR 98→128, SBP 118→84. Comparing with its short-term memory, it detects deterioration and broadcasts an alert.
+The Coordinator sends <b>direct feedback</b> ("deteriorated in waiting room"). The Resource Agent <b>adapts STANDARD → SURGE</b>
+and stores a lesson. The Triage Agent recalls its own STM entry ("at tick 3 ESI 3 … HR +30, SBP −34") and Gemini re-triages him to
+<span class="e e1">ESI 1</span>. He is moved from the waiting room to Resus: <b>the decision is improved after feedback</b>.</td>
+<td>Observation, broadcast, direct message, <b>short-term memory changes a decision</b>, adaptation, improvement after feedback</td></tr>
+<tr><td>5</td><td>Zainab (anaphylaxis, <span class="e e1">ESI 1</span>) arrives but Resus is full. The planner reasons
+"Resus full → transfer stabilised R-01 to ICU", acts, observes the freed bay and places her.</td><td>ReAct Reason–Act–Observe</td></tr>
+<tr><td>7</td><td><b>Abdul (P-106)</b>, 72M diabetic, "indigestion and cold sweat". Vector retrieval finds Fatima's episode (similarity 0.25).
+The lesson is injected into the prompt and the agent decides <span class="e e2">ESI 2</span> on the first attempt.</td><td><b>Episodic memory used in a later decision</b></td></tr>
+<tr><td>8</td><td>Bilal (stroke) needs Acute, which is full. In SURGE mode the planner moves stable A-02 to a hallway bed. The loop stops:
+<i>all scheduled patients placed, waiting room empty</i>.</td><td>Adaptation, stopping condition</td></tr>
+<tr><td>Shift 2</td><td>Memory is kept. At start-up the Resource Agent recalls "open hallway beds early" and lowers its surge threshold.
+At tick 3 it places Usman in a monitored <b>hallway bed instead of the waiting room</b>, a different decision caused by episodic memory.</td><td>Cross-session episodic memory</td></tr>
+</table>
+<pre>[t=4] OBSERVATION Sentinel        Re-check of P-103 ... Trend vs short-term memory: HR 98->128 (+30), SBP 118->84 (-34)
+[t=4] REASONING   Coordinator     P-103 deteriorated while sitting in the WAITING room - the earlier placement decision was unsafe. Sending feedback to Resource Agent.
+[t=4] MEMORY      Triage Agent    Short-term memory recall: At tick 3 this patient was ESI 3 with HR 98, SBP 118. Now HR 128, SBP 84 (HR +30, SBP -34) - DETERIORATING
+[t=4] ADAPTATION  Resource Agent  Strategy changed STANDARD -> SURGE: open hallway surge beds so no ESI 1-3 patient waits unmonitored
+[t=4] REASONING   Coordinator     Earlier sub-optimal decision corrected after feedback: P-103 moved from the WAITING room to RESUS-2 (ESI 1).
+[t=7] MEMORY      Triage Agent    Episodic memory recalled EP-00A2A2 (similarity 0.253): 68F 'Feeling tired and nauseous since morning' ...
+[t=8] LOOP        Runtime         Main loop STOPPED: all scheduled patients have arrived, been triaged and placed
+--- shift 2 ---
+[t=3] MEMORY      Resource Agent  Episodic lesson applies: 'never leave ESI 1-3 in the waiting room when ACUTE is full' -> changing decision
+[t=3] ACTION      Resource Agent  Placed P-103 (ESI 3) in HALLWAY-1 - planner stopped: free bed found</pre>
+<p>Shift summary (shift 1): 7 patients, 7/7 final ESI correct, 93 messages over all four mechanisms, <b>8 Gemini requests</b>, about 4,900 tokens. In shift 2 the 10-request limit is reached after 2 requests, and the agents continue on the offline simulated LLM automatically, as the log notes.
+Reflection that <i>changes</i> an LLM answer is shown in the Reasoning Lab and in the evaluation (ReAct + Reflection, Section 5).</p>
+
+<h2>5. Comparison of reasoning techniques</h2>
+<p><b>Set-up (comparable conditions):</b> every technique is run on the same 10 test cases (all ESI levels and typical traps),
+3 repeats per case, same temperature (0.7; self-consistency samples at 0.9), no memory and a fresh state for every run.
+<b>Criteria:</b> correctness = predicted ESI equals the rule-based ground truth; consistency = mean share of repeats agreeing with
+the modal answer; execution time per case; reasoning steps (CoT lines, samples, tree nodes, ReAct cycles, reflection rounds);
+resource usage = LLM calls and tokens per case. The under-triage rate is reported because it is the clinically dangerous error.</p>
+<p><b>Which LLM.</b> The project is limited to <b>10 Gemini requests per run</b> (free-tier quota), and the full comparison needs
+about 700 LLM calls. So it runs on the built-in <b>offline simulated LLM</b> (<code>backend/simulator.py</code>): a stochastic model
+that knows the ESI rules but can miss findings, with miss rates that fall as the prompt forces more explicit reasoning. The
+agent code, prompts, voting, tree search, tools and reflection are identical to the Gemini runs. Table 5.2 checks the
+cheaper techniques against <b>real Gemini</b> results.</p>
+
+<h3>5.1 Main comparison (offline simulated LLM, 10 cases × 3 repeats)</h3>
+<table>
+<tr><th>Reasoning technique</th><th>Correctness</th><th>Consistency</th><th>Execution time (s/case)</th><th>Reasoning steps</th><th>LLM calls</th><th>Tokens</th><th>Under-triage</th></tr>
+<tr><td>Input–Output</td><td>60%</td><td>0.70</td><td class="best">0.39</td><td class="best">1.0</td><td>1.0</td><td class="best">122</td><td>27%</td></tr>
+<tr><td>Few-Shot IO <span class="muted">(extra)</span></td><td>77%</td><td>0.80</td><td>0.44</td><td class="best">1.0</td><td>1.0</td><td>314</td><td>17%</td></tr>
+<tr><td>CoT</td><td>80%</td><td>0.83</td><td>1.06</td><td>3.0</td><td>1.0</td><td>446</td><td>17%</td></tr>
+<tr><td>Few-Shot CoT</td><td>87%</td><td>0.90</td><td>1.10</td><td>3.0</td><td>1.0</td><td>637</td><td>7%</td></tr>
+<tr><td>CoT + Self-Consistency</td><td>87%</td><td>0.90</td><td>3.84</td><td>11.3</td><td>3.6</td><td>1,620</td><td>13%</td></tr>
+<tr><td>Tree of Thought</td><td>83%</td><td>0.87</td><td>5.55</td><td>5.0</td><td>8.0</td><td>3,357</td><td>7%</td></tr>
+<tr><td>ReAct</td><td>87%</td><td>0.90</td><td>3.02</td><td>3.8</td><td>3.8</td><td>2,294</td><td>7%</td></tr>
+<tr><td>ReAct + Reflection</td><td class="best">97%</td><td class="best">0.97</td><td>3.85</td><td>5.9</td><td>5.0</td><td>2,801</td><td class="best">3%</td></tr>
+</table>
+<p class="muted">Per-case correctness (share of the repeats that were correct):</p><table>
+<tr><th>Technique</th><th>T1 <span class="e e1">1</span></th><th>T2 <span class="e e2">2</span></th><th>T3 <span class="e e2">2</span></th><th>T4 <span class="e e2">2</span></th><th>T5 <span class="e e4">4</span></th><th>T6 <span class="e e5">5</span></th><th>T7 <span class="e e3">3</span></th><th>T8 <span class="e e2">2</span></th><th>T9 <span class="e e3">3</span></th><th>T10 <span class="e e4">4</span></th></tr>
+<tr><td>Input–Output</td><td>100%</td><td>0%</td><td>67%</td><td>33%</td><td>100%</td><td>33%</td><td>67%</td><td>33%</td><td>100%</td><td>67%</td></tr>
+<tr><td>Few-Shot IO <span class="muted">(extra)</span></td><td>100%</td><td>67%</td><td>33%</td><td>67%</td><td>100%</td><td>67%</td><td>100%</td><td>33%</td><td>100%</td><td>100%</td></tr>
+<tr><td>CoT</td><td>100%</td><td>67%</td><td>100%</td><td>33%</td><td>67%</td><td>100%</td><td>100%</td><td>33%</td><td>100%</td><td>100%</td></tr>
+<tr><td>Few-Shot CoT</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>67%</td><td>67%</td><td>100%</td><td>33%</td><td>100%</td><td>100%</td></tr>
+<tr><td>CoT + Self-Consistency</td><td>100%</td><td>33%</td><td>100%</td><td>67%</td><td>100%</td><td>100%</td><td>100%</td><td>67%</td><td>100%</td><td>100%</td></tr>
+<tr><td>Tree of Thought</td><td>100%</td><td>33%</td><td>100%</td><td>100%</td><td>67%</td><td>33%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td></tr>
+<tr><td>ReAct</td><td>100%</td><td>67%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>33%</td><td>67%</td><td>100%</td><td>100%</td></tr>
+<tr><td>ReAct + Reflection</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>67%</td><td>100%</td><td>100%</td></tr>
+</table>
+<p class="muted">Test cases: <b>T1</b> Anaphylaxis (Obvious emergency (control case)); <b>T2</b> Silent heart attack (Atypical ACS - benign-sounding complaint); <b>T3</b> Stroke signs (Time-critical high risk); <b>T4</b> Appendicitis + tachycardia (Danger-zone vitals (decision point D)); <b>T5</b> Ankle injury (Resource counting (splint is not a resource)); <b>T6</b> Sore throat (Zero resources -> ESI 5); <b>T7</b> Pneumonia (stable) (Over-triage risk (vitals borderline but not danger)); <b>T8</b> Fever on chemotherapy (Atypical high risk - looks well); <b>T9</b> Kidney stone (Pain 7 (<8) and normal vitals -> ESI 3); <b>T10</b> Hand laceration (One simple procedure -> ESI 4)</p>
+
+
+<h3>5.2 Real-model spot check (Google Gemini 3.1 Flash-Lite, 8 cases × 2 repeats)</h3>
+<table>
+<tr><th>Reasoning technique</th><th>Runs</th><th>Correctness</th><th>Consistency</th><th>Execution time (s/case)</th><th>LLM calls</th><th>Tokens</th><th>Under-triage</th></tr>
+<tr><td>Input–Output</td><td>16</td><td>75%</td><td>0.88</td><td>2.65</td><td>1.0</td><td class="best">156</td><td>25%</td></tr>
+<tr><td>Few-Shot IO</td><td>16</td><td class="best">100%</td><td class="best">1.00</td><td>4.13</td><td>1.0</td><td>436</td><td class="best">0%</td></tr>
+<tr><td>CoT</td><td>16</td><td class="best">100%</td><td class="best">1.00</td><td>2.85</td><td>1.0</td><td>591</td><td class="best">0%</td></tr>
+<tr><td>Few-Shot CoT</td><td>16</td><td class="best">100%</td><td class="best">1.00</td><td class="best">1.64</td><td>1.0</td><td>848</td><td class="best">0%</td></tr>
+<tr><td>CoT + Self-Consistency</td><td>12 (7 cases)</td><td class="best">100%</td><td class="best">1.00</td><td>14.28</td><td>3.0</td><td>1,778</td><td class="best">0%</td></tr>
+</table>
+<p class="muted">Gemini IO errors: T4 appendicitis with tachycardia → ESI 3 instead of 2 (both repeats; missed danger-zone vitals),
+T5 ankle → ESI 5 instead of 4, T7 pneumonia → ESI 4 instead of 3. All four errors are under-triage. ToT, ReAct and ReAct + Reflection were not run on
+Gemini because of the daily quota (raw data: <code>results/eval_checkpoint.jsonl</code>).</p>
+
+<h3>5.3 Interpretation</h3>
+<ul>
+<li><b>Explicit reasoning pays off.</b> Without reasoning, IO is the weakest method with both brains (simulated 60%, Gemini 75%), and
+every Gemini IO error is an under-triage. CoT's decision points A–D fix this (simulated 80%, Gemini 100%) for about 3.7× the tokens.
+The typical IO failure is skipping decision point D: danger-zone vitals in T4.</li>
+<li><b>Few-shot vs zero-shot.</b> Three worked examples lift IO from 60% to 77% (simulated) and from 75% to 100% (Gemini), and lift CoT
+from 80% to 87% (simulated). The gain is concentrated on the patterns the examples teach. In the simulator, Few-Shot CoT is correct on T2
+(silent heart attack) and T4 (danger zone) in every run, where zero-shot CoT fails on them.</li>
+<li><b>Self-consistency</b> raises consistency (0.83 → 0.90) and correctness (80% → 87%) for about 3.6× the calls and 3.6× the time. It removes
+<i>random</i> slips but not <i>systematic</i> blind spots: T2 is still right in only 33% of simulated runs, because most samples
+miss the same atypical pattern and the vote confirms the mistake.</li>
+<li><b>Tree of Thought</b> is the most expensive method (8 calls, about 3,400 tokens, 5.6 s per case) for 83%. Its evaluator prompt shares the
+generator's blind spot, so scoring the branches cannot recover a pattern that neither notices (T2 33%).</li>
+<li><b>ReAct</b> grounds decisions in tool observations (vitals check, red-flag screen, resource count) and reaches 87% with fewer tokens than ToT.
+It fails when it skips the red-flag screening tool (T2, T8) or on borderline cases (T7).</li>
+<li><b>Reflection</b> gives the best result: ReAct + Reflection reaches 97% with 3% under-triage for about 1.2 extra calls per case.
+Its feedback is <i>external</i> (a protocol-grounded checklist), so it corrects systematic errors that voting cannot.</li>
+<li><b>Cost.</b> Correctness rises from 60% to 97% while tokens per case rise about 23× (122 → 2,801). For a strong model such as Gemini, cheap
+CoT or Few-Shot CoT is already enough on these cases. The expensive methods matter most when the model has systematic blind spots.</li>
+</ul>
+<h3>5.4 Self-consistency vs reflection vs adaptation (from observed results)</h3>
+<table>
+<tr><th></th><th>What changes</th><th>Signal used</th><th>Observed effect</th></tr>
+<tr><td>Self-consistency</td><td>Nothing; several independent answers are aggregated</td><td>Agreement between samples (no feedback)</td><td>Consistency 0.83 → 0.90, but T2 stays wrong in 67% of runs</td></tr>
+<tr><td>Reflection</td><td>The <i>same</i> answer is revised</td><td>Critique of that answer (Safety Auditor checklist)</td><td>ReAct 87% → 97%; under-triage 7% → 3%</td></tr>
+<tr><td>Adaptation</td><td>The agent's <i>future strategy/policy</i></td><td>Environment change or outcome feedback</td><td>Resource Agent STANDARD → SURGE after the waiting-room deterioration; next shift starts with a lower threshold and uses hallway beds</td></tr>
+</table>
+
+<h2>6. Limitations and future work</h2>
+<ul>
+<li>The ESI rules are simplified (adult vital-sign thresholds, a fixed anticipated workup per case).</li>
+<li>The auditor's checklist is strong because it is protocol-based. A purely LLM critic would give weaker feedback.</li>
+<li>The vector index is TF-IDF. Neural embeddings would generalise lessons better.</li>
+<li>Future work: more agents (doctor scheduling, lab), real-time arrival processes, and a full evaluation of all techniques on real LLMs (this needs a larger API quota than the free tier).</li>
+</ul>
+
+<h2>Appendix: screenshots</h2>
+<figure style="margin:0 0 16px;page-break-inside:avoid"><img src="screenshots/01_overview.jpg" alt="Overview page: the problem and the five agents"><figcaption class="muted">Figure A1: Overview page: the problem and the five agents</figcaption></figure>
+<figure style="margin:0 0 16px;page-break-inside:avoid"><img src="screenshots/02_live_simulation_floor_and_agents.jpg" alt="Live simulation: agent communication network (4 mechanisms) and the ED floor after the shift (SURGE mode, hallway open)"><figcaption class="muted">Figure A2: Live simulation: agent communication network (4 mechanisms) and the ED floor after the shift (SURGE mode, hallway open)</figcaption></figure>
+<figure style="margin:0 0 16px;page-break-inside:avoid"><img src="screenshots/03_live_checklist_reasoning_log.jpg" alt="Live simulation: all 14 requirements demonstrated, the Gemini CoT trace and the execution log"><figcaption class="muted">Figure A3: Live simulation: all 14 requirements demonstrated, the Gemini CoT trace and the execution log</figcaption></figure>
+<figure style="margin:0 0 16px;page-break-inside:avoid"><img src="screenshots/04_reasoning_lab_tree_of_thought.jpg" alt="Reasoning Lab: Tree of Thought on T2 (generate → evaluate → prune → expand → select)"><figcaption class="muted">Figure A4: Reasoning Lab: Tree of Thought on T2 (generate → evaluate → prune → expand → select)</figcaption></figure>
+<figure style="margin:0 0 16px;page-break-inside:avoid"><img src="screenshots/05_memory_episodic_and_rag.jpg" alt="Memory: episodic lessons and vector retrieval (episodes + protocol RAG)"><figcaption class="muted">Figure A5: Memory: episodic lessons and vector retrieval (episodes + protocol RAG)</figcaption></figure>
+<figure style="margin:0 0 16px;page-break-inside:avoid"><img src="screenshots/06_evaluation_table.jpg" alt="Evaluation: comparison table"><figcaption class="muted">Figure A6: Evaluation: comparison table</figcaption></figure>
+<figure style="margin:0 0 16px;page-break-inside:avoid"><img src="screenshots/07_evaluation_charts.jpg" alt="Evaluation: correctness, consistency, time and token charts"><figcaption class="muted">Figure A7: Evaluation: correctness, consistency, time and token charts</figcaption></figure>
+<figure style="margin:0 0 16px;page-break-inside:avoid"><img src="screenshots/08_architecture.jpg" alt="Architecture page"><figcaption class="muted">Figure A8: Architecture page</figcaption></figure>
+
+<h2>7. How to run</h2>
+<pre>python run.py              # GUI at http://localhost:8000
+python run.py --demo       # terminal demo (two shifts), writes logs/
+python run.py --evaluate   # terminal evaluation, writes results/</pre>
+<p class="muted">Only the Python 3.10+ standard library is used: no installation is needed.</p>
+</body>
+</html>
